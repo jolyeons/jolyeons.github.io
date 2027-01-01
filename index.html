@@ -8,39 +8,8 @@
   <meta http-equiv="Pragma" content="no-cache"/>
   <meta http-equiv="Expires" content="0"/>
   
-  <!-- Latest compiled and minified CSS -->
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <!-- jQuery library -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <!-- Popper JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-  <!-- Latest compiled JavaScript -->
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
-  
-  
-  <script>
-    $(document).ready(function(){
-      $("#howto").show();
-      $('#dbg').click(hideDebug());
-      $('#welcome').click(showDebug());
-      hideDebug();
-
-      $('#datepick').daterangepicker();
-      $('#datepick').on("change", function(){
-        $("#yoyo").text("ok ok ok");
-      });
-    });
-    function showDebug(){
-      $(".dbg").show();
-    }
-    function hideDebug(){
-      $(".dbg").hide();
-    }
-  </script>
-  
+  <link rel="icon" href="favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="main.css">
 </head>
@@ -52,20 +21,17 @@
   
   <div class="container">
     <div class="row">
-      <div class="col-sm-4">
-        <h3>PST</h3>
-        <br />
-        <div id="pstclock" class="digital-clock">00:00:00</div>
+      <div class="col-md-4" data-zone="America/Los_Angeles">
+        <h3>Pacific <span class="zone-abbr"></span></h3>
+        <div class="digital-clock">--:--:--</div>
       </div>
-      <div class="col-sm-4">
-        <h3>CST</h3>
-        <br />
-        <div id="cstclock" class="digital-clock">00:00:00</div>
+      <div class="col-md-4" data-zone="America/Chicago">
+        <h3>Central <span class="zone-abbr"></span></h3>
+        <div class="digital-clock">--:--:--</div>
       </div>
-      <div class="col-sm-4">
-        <h3>EST</h3>
-        <br />
-        <div id="estclock" class="digital-clock">00:00:00</div>
+      <div class="col-md-4" data-zone="America/New_York">
+        <h3>Eastern <span class="zone-abbr"></span></h3>
+        <div class="digital-clock">--:--:--</div>
       </div>
     </div>
   </div>
