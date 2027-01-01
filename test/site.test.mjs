@@ -34,6 +34,9 @@ const EXPECTED = [
   ['2027-11-07T07:00:00Z', 'Pacific PDT 12:00:00', 'Central CST 01:00:00', 'Eastern EST 02:00:00'],
   ['2027-11-07T08:59:59Z', 'Pacific PDT 01:59:59', 'Central CST 02:59:59', 'Eastern EST 03:59:59'],
   ['2027-11-07T09:00:00Z', 'Pacific PST 01:00:00', 'Central CST 03:00:00', 'Eastern EST 04:00:00'],
+  // The change dates move from year to year, so 2026 too.
+  ['2026-03-08T10:00:00Z', 'Pacific PDT 03:00:00', 'Central CDT 05:00:00', 'Eastern EDT 06:00:00'],
+  ['2026-11-01T09:00:00Z', 'Pacific PST 01:00:00', 'Central CST 03:00:00', 'Eastern EST 04:00:00'],
 ];
 
 const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`, 'i'))?.[1];
