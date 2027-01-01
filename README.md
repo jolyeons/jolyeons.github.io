@@ -6,17 +6,15 @@ This is a one-page personal site that points to my public work on GitHub. It is 
 
 The home page is finished at this scope.
 
-Known issue: `clocks.html` runs an hour ahead in winter, because its script always uses daylight saving offsets. The home page does not link to it until that is corrected.
-
 ## Files
 
 - `index.html` is the home page.
 - `site.css` styles the home page, in light and dark.
 - `clocks.html` shows three US time zone clocks. The home page does not link to it.
-- `main.css` and `main.js` belong to `clocks.html`, which also loads jQuery from its CDN.
+- `main.css` and `main.js` belong to `clocks.html`. The clocks follow each zone's own daylight saving rules, wherever the visitor is.
 - `favicon.png` is the icon for both pages.
 - `clock.png` is an image that neither page uses.
-- `test/site.test.js` checks the site, and `package.json` runs those checks.
+- `test/site.test.js` checks the site and `test/clocks.test.js` checks the clocks. `package.json` runs both.
 - `.github/workflows/test.yml` runs the checks on GitHub.
 - `LICENSE` is the license.
 
@@ -51,7 +49,7 @@ The site is done when the home page introduces me, links to the work I want seen
 - Add a bio.
 - Add a second project.
 - Add a preview image for links shared on social media.
-- Link `clocks.html` from the home page, once the known issue above is fixed.
+- Link `clocks.html` from the home page.
 
 ## Left out on purpose
 

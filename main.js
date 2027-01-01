@@ -1,46 +1,27 @@
-$(document).ready(function() {
-  clockUpdate();
-  setInterval(clockUpdate, 1000);
-})
+// Each [data-zone] block in clocks.html names a time zone. Intl applies that
+// zone's own rules, so neither daylight saving nor the visitor's zone matters.
+const clocks = Array.from(document.querySelectorAll('[data-zone]'), (block) => ({
+  time: block.querySelector('.digital-clock'),
+  abbreviation: block.querySelector('.zone-abbr'),
+  format: new Intl.DateTimeFormat('en-US', {
+    timeZone: block.dataset.zone,
+    hour12: true,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    timeZoneName: 'short',
+  }),
+}));
 
-var ival = 0;
-
-function clockUpdate() {
-  var date = new Date();
-  $('.digital-clock').css({'color': '#fff', 'text-shadow': '0 0 6px #ff0'});
-
-  function addZero(x) {
-    if (x < 10) {
-      return x = '0' + x;
-    } else {
-      return x;
-    }
+function updateClocks() {
+  const now = new Date();
+  for (const clock of clocks) {
+    const part = {};
+    for (const { type, value } of clock.format.formatToParts(now)) part[type] = value;
+    clock.time.textContent = `${part.hour}:${part.minute}:${part.second}`;
+    clock.abbreviation.textContent = part.timeZoneName;
   }
-
-  function twelveHour(x, y=0) {
-    var z = ((12-y)+x) % 12;
-    if (z == 0) {
-      return 12;
-    }
-    return z;
-  }
-
-  $('#dbg1').text(ival);
-  $('#dbg2').text(date.getUTCHours());
-  $('#dbg3').text(twelveHour(date.getUTCHours()));
-  $('#dbg4').text(twelveHour(date.getUTCHours() - 8));
-  $('#dbg5').text(twelveHour(ival));
-  $('#dbg6').text(twelveHour(ival - 8));
-
-  var hp = addZero(twelveHour(date.getUTCHours() - 7));
-  var hc = addZero(twelveHour(date.getUTCHours() - 5));
-  var he = addZero(twelveHour(date.getUTCHours() - 4));
-  var m = addZero(date.getMinutes());
-  var s = addZero(date.getSeconds());
-
-  $('#pstclock').text(hp + ':' + m + ':' + s);
-  $('#cstclock').text(hc + ':' + m + ':' + s);
-  $('#estclock').text(he + ':' + m + ':' + s);
-
-  ival++;
 }
+
+updateClocks();
+setInterval(updateClocks, 1000);
