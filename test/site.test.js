@@ -339,11 +339,9 @@ describe('site.css', () => {
 describe('clocks.html', () => {
   const tags = () => parseTags(read('clocks.html'));
 
-  test('has the three clock elements', () => {
-    const ids = tags().map(({ attrs }) => attrs.id);
-    for (const id of ['pstclock', 'cstclock', 'estclock']) {
-      assert.equal(ids.filter((found) => found === id).length, 1, `expected one element with id ${id}`);
-    }
+  test('has one clock for each time zone', () => {
+    const zones = tags().map(({ attrs }) => attrs['data-zone']).filter(Boolean);
+    assert.deepEqual(zones, ['America/Los_Angeles', 'America/Chicago', 'America/New_York']);
   });
 
   test('loads the clock script', () => {
