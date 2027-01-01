@@ -2,81 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>MyGithubSite</title>
-  <meta name="Description" content="This is a description!">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
-  <meta http-equiv="Pragma" content="no-cache"/>
-  <meta http-equiv="Expires" content="0"/>
-  
-  <!-- Latest compiled and minified CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <!-- jQuery library -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <!-- Popper JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-  <!-- Latest compiled JavaScript -->
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
-  
-  
-  <script>
-    $(document).ready(function(){
-      $("#howto").show();
-      $('#dbg').click(hideDebug());
-      $('#welcome').click(showDebug());
-      hideDebug();
-
-      $('#datepick').daterangepicker();
-      $('#datepick').on("change", function(){
-        $("#yoyo").text("ok ok ok");
-      });
-    });
-    function showDebug(){
-      $(".dbg").show();
-    }
-    function hideDebug(){
-      $(".dbg").hide();
-    }
-  </script>
-  
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="main.css">
+  <title>Joe (jolyeons)</title>
+  <meta name="description" content="Joe's public work on GitHub, starting with mini-agent-harness, a small AI agent harness in TypeScript.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  
-  <div class="jumbotron text-center">
-    <h1 id="welcome">Welcome.</h1>
-  </div>
-  
-  <div class="container">
-    <div class="row">
-      <div class="col-sm-4">
-        <h3>PST</h3>
-        <br />
-        <div id="pstclock" class="digital-clock">00:00:00</div>
-      </div>
-      <div class="col-sm-4">
-        <h3>CST</h3>
-        <br />
-        <div id="cstclock" class="digital-clock">00:00:00</div>
-      </div>
-      <div class="col-sm-4">
-        <h3>EST</h3>
-        <br />
-        <div id="estclock" class="digital-clock">00:00:00</div>
-      </div>
-    </div>
-  </div>
-  <div id="job"><a href="./launchpad.html" target="_blank" rel="noopener noreferrer">V1: Launchpad</a></div>
-  <div id="job"><a href="./job_tracker.html" target="_blank" rel="noopener noreferrer">V2: Tracker</a></div>
-  <br />
-  <div id="links"><a href="./linklists.html" target="_blank" rel="noopener noreferrer">Lists of Links</a></div>
-  <br />
-  
-  <hr>
-  v0.0.0.2
-  <script src="main.js"></script>
+  <header>
+    <h1>Joe</h1>
+    <p>I'm jolyeons on GitHub. This page points to the public work I'd like you to see first.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="project-heading">
+      <h2 id="project-heading">Project</h2>
+      <article>
+        <h3><a href="https://github.com/jolyeons/mini-agent-harness">mini-agent-harness</a></h3>
+        <p>A minimal, commented AI agent harness demonstrating tool orchestration, verification loops, guardrails, permissions, and observability.</p>
+        <p class="language">TypeScript</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>More on GitHub: <a href="https://github.com/jolyeons">github.com/jolyeons</a></p>
+    <p>This site is plain HTML and CSS. <a href="https://github.com/jolyeons/jolyeons.github.io">View its source</a>.</p>
+  </footer>
 </body>
 </html>
